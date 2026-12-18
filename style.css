@@ -1,0 +1,188 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: #03040b;
+  overflow: hidden;
+  font-family: system-ui, Tahoma, sans-serif;
+  color: #fff;
+}
+
+#tree-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* الكاميرا صغيرة بالزاوية */
+#cam-wrap {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  left: 12px;
+  width: 110px;
+  height: 150px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 215, 120, 0.5);
+  background: #000;
+  box-shadow: 0 0 14px rgba(255, 200, 90, 0.35);
+  z-index: 2;
+}
+#video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+#hand-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#status {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  left: 134px;
+  right: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  text-shadow: 0 0 8px #000;
+  pointer-events: none;
+  z-index: 2;
+}
+
+#controls {
+  position: fixed;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  z-index: 2;
+}
+button {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 22px;
+  background: #c62828;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+}
+button.alt { background: #ffb300; color: #1a1200; }
+
+/* ---------- الإضافات الجديدة ---------- */
+.hidden { display: none !important; }
+.green { background: #2e7d32 !important; }
+button:disabled { opacity: 0.4; }
+
+#cursor {
+  position: fixed;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border-radius: 50%;
+  border: 2px solid #ffd54f;
+  box-shadow: 0 0 12px #ffd54f;
+  pointer-events: none;
+  z-index: 10;
+  display: none;
+  transition: width 0.12s, height 0.12s, margin 0.12s, background 0.12s;
+}
+#cursor.pinch {
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  background: #ffd54f;
+}
+
+.hoverable { transition: transform 0.12s; }
+.hoverable.hover { outline: 3px solid #ffd54f; transform: scale(1.08); }
+
+#name-panel {
+  position: fixed;
+  left: 8px;
+  right: 8px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  background: rgba(5, 7, 20, 0.88);
+  border: 1px solid rgba(255, 215, 120, 0.4);
+  border-radius: 18px;
+  padding: 12px;
+  z-index: 3;
+  text-align: center;
+}
+#prompt { font-size: 15px; color: #fff; margin-bottom: 6px; }
+#name-display {
+  min-height: 40px;
+  font-size: 24px;
+  color: #ffd54f;
+  text-shadow: 0 0 10px #ffb300;
+  margin-bottom: 8px;
+  direction: rtl;
+  word-break: break-word;
+}
+#letters {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+#letters button {
+  padding: 7px 0;
+  font-size: 18px;
+  border-radius: 10px;
+  background: #1b2340;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+#letters button.wide { grid-column: span 3; font-size: 15px; }
+#name-actions { display: flex; gap: 10px; justify-content: center; margin-top: 10px; }
+
+#reveal-wrap {
+  position: fixed;
+  top: 20%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.5s;
+}
+#reveal-wrap.show { opacity: 1; }
+#reveal-name {
+  font-size: 46px;
+  font-weight: 700;
+  color: #ffe082;
+  text-shadow: 0 0 18px #ffb300, 0 0 40px #ff8f00;
+  direction: rtl;
+  padding: 0 12px;
+  word-break: break-word;
+}
+#restart {
+  position: fixed;
+  top: 60%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+}
+
+/* ---------- تعديلات الجولة الجديدة ---------- */
+#draw-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+#controls { flex-wrap: wrap; width: 100%; padding: 0 8px; }
+#name-actions { flex-wrap: wrap; }
+#name-actions button, #controls button { font-size: 14px; padding: 10px 14px; }
+#status { white-space: pre-line; }

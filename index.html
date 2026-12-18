@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شجرة الكريسماس ثلاثية الأبعاد</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="tree-canvas"></canvas>
+  <canvas id="draw-canvas"></canvas>
+
+  <div id="cam-wrap">
+    <video id="video" playsinline muted></video>
+    <canvas id="hand-canvas"></canvas>
+  </div>
+
+  <div id="status">جاري تشغيل الكاميرا...</div>
+  <div id="cursor"></div>
+
+  <div id="controls">
+    <button id="toggle" class="hoverable">تشكيل / تبعثر</button>
+    <button id="lights" class="hoverable alt">الأضوية</button>
+    <button id="topper" class="hoverable">⭐ ثبّت النجمة فوق</button>
+    <button id="next" class="hoverable green">انتهيت ✨</button>
+  </div>
+
+  <div id="name-panel" class="hidden">
+    <div id="prompt">اكتب اسم أكثر شخص تحبه</div>
+    <div id="name-display">…</div>
+    <div id="letters"></div>
+    <div id="name-actions">
+      <button id="clear-draw" class="hoverable">🧽 امسح الرسم</button>
+      <button id="read-draw" class="hoverable">✍️ اقرأ الرسم</button>
+      <button id="photo-btn" class="hoverable alt">📷 اختر صور</button>
+      <button id="done-name" class="hoverable green">تم ✨</button>
+    </div>
+    <input type="file" id="photo-input" accept="image/*" multiple class="hidden">
+  </div>
+
+  <div id="reveal-wrap"><div id="reveal-name"></div></div>
+  <button id="restart" class="hoverable hidden">من البداية</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js" crossorigin="anonymous"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
